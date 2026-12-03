@@ -859,7 +859,7 @@ AtlasLoot_Data["AtlasLootGeneralPvPItems"] = {
         { 13, 35012, "INV_Belt_22", "=q4=Campaigner's Belt", "=ds=#s10#" },
         { 14, 35013, "INV_Belt_22", "=q4=Campaigner's Belt", "=ds=#s10#" },
         { 15, 35014, "INV_Belt_22", "=q4=Campaigner's Belt", "=ds=#s10#" },
-		{ 16, 58247, "", "", "=ds=#s14#" },
+		{ 16, 58247, "", "Champion's Insignia", "=ds=#s14#" },
     },
     PVPHunter = {
         { 1, 0, "INV_BannerPVP_02", "=q8=#pvpea2#", "=q7=#pvps1#" },
