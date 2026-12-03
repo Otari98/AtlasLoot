@@ -37,15 +37,15 @@ function AtlasLoot.GetItemLink(itemID)
     return color.."|H"..itemString.."|h["..itemName.."]|h|r"
 end
 
-function AtlasLoot.CheckBagsForReagent(reagentID, numRequired)
-    if not reagentID then return false end
+function AtlasLoot.CheckBagsForItem(itemID, numRequired)
+    if not itemID then return false end
+    if not GetItemInfo(itemID) then return false end
     if not numRequired then numRequired = 1 end
-    if not GetItemInfo(reagentID) then return false end
     local numFound = 0
     for i = BANK_CONTAINER, NUM_BAG_SLOTS + NUM_BANKBAGSLOTS do
         for j = 1, GetContainerNumSlots(i) do
             local itemLink = GetContainerItemLink(i, j)
-            if itemLink and AtlasLoot.GetIDFromItemLink(itemLink) == tonumber(reagentID) then
+            if itemLink and AtlasLoot.GetIDFromItemLink(itemLink) == tonumber(itemID) then
                 local _, count = GetContainerItemInfo(i, j)
                 numFound = numFound + count
             end

@@ -345,8 +345,6 @@ function AtlasLoot.ShowItemsFrame(dataID, parentID, title)
 
     if not data then return end
 
-    AtlasLootCharDB.LastBoss = dataID
-
     -- Get AtlasQuest out of the way
     if AtlasQuestInsideFrame then
         AtlasQuestInsideFrame:Hide()
@@ -356,11 +354,11 @@ function AtlasLoot.ShowItemsFrame(dataID, parentID, title)
     AtlasLootItemsFrame.refresh[1] = dataID
     AtlasLootItemsFrame.refresh[2] = parentID
     AtlasLootItemsFrame.refresh[3] = title
-    AtlasLootItemsFrame.refresh[4] = AtlasLoot.AnchorPoint
+    AtlasLootCharDB.LastBoss = dataID
 
     for i = 1, 30 do
         local button = _G["AtlasLootItem_"..i]
-        if UIFrameIsFading(button) or UIFrameIsFlashing(button) then
+        if isDifferentPage and (UIFrameIsFading(button) or UIFrameIsFlashing(button)) then
             UIFrameFadeRemoveFrame(button)
             UIFrameFlashRemoveFrame(button)
             button:SetAlpha(1)
@@ -442,6 +440,8 @@ function AtlasLoot.ShowItemsFrame(dataID, parentID, title)
                 local craftItem = tonumber(GetSpellInfoAtlasLootDB["enchants"][spellID]["item"])
                 if SpellInfo then
                     spellName = SpellInfo(spellID)
+                elseif C_Spell then
+                    spellName = C_Spell.GetSpellName(spellID)
                 else
                     if spellID and spellID ~= 0 then
                         AtlasLootCacheTooltip:SetOwner(WorldFrame, "ANCHOR_NONE")
@@ -482,6 +482,8 @@ function AtlasLoot.ShowItemsFrame(dataID, parentID, title)
                 end
                 if SpellInfo then
                     spellName = SpellInfo(spellID)
+                elseif C_Spell then
+                    spellName = C_Spell.GetSpellName(spellID)
                 else
                     spellName = GetSpellInfoAtlasLootDB["craftspells"][spellID]["name"]
                 end
@@ -1003,8 +1005,12 @@ function AtlasLoot.ItemButton_OnEnter(self)
         local spellID = tonumber(string.sub(self.itemID, 2))
         AtlasLootTooltip:SetOwner(self, "ANCHOR_NONE")
         AtlasLootTooltip:SetPoint("BOTTOMLEFT", self, "TOPRIGHT", -(self:GetWidth() / 2), 24)
-        if SpellInfo then
-            AtlasLootTooltip:SetHyperlink("enchant:"..spellID)
+        if SpellInfo or AtlasLootTooltip.SetSpellByID then
+            if SpellInfo then
+                AtlasLootTooltip:SetHyperlink("enchant:"..spellID)
+            else
+                AtlasLootTooltip:SetSpellByID(spellID)
+            end
             local _, _, longCooldown = string.find(AtlasLootTooltipTextRight2:GetText() or "", string.gsub(SPELL_RECAST_TIME_MIN, "%%%.3g", "(.+)"))
             if longCooldown and string.find(longCooldown, "e%+") then
                 longCooldown = tonumber(longCooldown) / 60 / 24
@@ -1052,7 +1058,7 @@ function AtlasLoot.ItemButton_OnEnter(self)
                         AtlasLootItemsFrame.queue[tools[j]] = true
                     end
                     table.insert(stringArgs, (GetItemInfo(tools[j]) or ""))
-                    table.insert(stringArgs, AtlasLoot.CheckBagsForReagent(tools[j]))
+                    table.insert(stringArgs, AtlasLoot.CheckBagsForItem(tools[j]))
                 end
                 AtlasLootTooltip:AddLine(SPELL_TOTEMS..BuildColoredListString(unpack(stringArgs)), 1, 1, 1, false)
             end
@@ -1068,7 +1074,7 @@ function AtlasLoot.ItemButton_OnEnter(self)
                     else
                         table.insert(stringArgs, ((GetItemInfo(reagents[j][1])) or ""))
                     end
-                    table.insert(stringArgs, AtlasLoot.CheckBagsForReagent(reagents[j][1], reagents[j][2]))
+                    table.insert(stringArgs, AtlasLoot.CheckBagsForItem(reagents[j][1], reagents[j][2]))
                 end
                 AtlasLootTooltip:AddLine(SPELL_REAGENTS..BuildColoredListString(unpack(stringArgs)), 1, 1, 1, true)
             end
