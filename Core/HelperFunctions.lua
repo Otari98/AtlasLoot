@@ -29,6 +29,16 @@ function AtlasLoot.GetIDFromItemLink(itemlink)
     return nil
 end
 
+function AtlasLoot.GetSpellIDFromLink(link)
+    if link then
+        local _, _, id = string.find(link, "enchant:(%d+)")
+        if id then return tonumber(id) end
+        _, _, id = string.find(link, "spell:(%d+)")
+        if id then return tonumber(id) end
+    end
+    return nil
+end
+
 function AtlasLoot.GetItemLink(itemID)
     if not itemID then return "" end
     local itemName, itemString, quality = GetItemInfo(itemID)
@@ -105,16 +115,22 @@ function AtlasLoot.GetItemIDByName(name)
 end
 
 -- from http://shagu.org/ShaguTweaks/
-function AtlasLoot.HookAddonOrVariable(addon, func)
-    local lurker = CreateFrame("Frame")
-    lurker.func = func
-    lurker:RegisterEvent("ADDON_LOADED")
-    lurker:RegisterEvent("VARIABLES_LOADED")
-    lurker:RegisterEvent("PLAYER_ENTERING_WORLD")
-    lurker:SetScript("OnEvent", function()
-        if IsAddOnLoaded(addon) or _G[addon] then
-            this:func()
-            this:UnregisterAllEvents()
-        end
-    end)
+local lurker
+AtlasLoot.HookAddonOrVariable = function(addon, func)
+    if not lurker then
+        lurker = CreateFrame("Frame")
+        lurker.hooks = {}
+        lurker:RegisterEvent("ADDON_LOADED")
+        lurker:RegisterEvent("VARIABLES_LOADED")
+        lurker:RegisterEvent("PLAYER_ENTERING_WORLD")
+        lurker:SetScript("OnEvent", function()
+            for addon, func in pairs(lurker.hooks) do
+                if IsAddOnLoaded(addon) or _G[addon] then
+                    func()
+                    lurker.hooks[addon] = nil
+                end
+            end
+        end)
+    end
+    lurker.hooks[addon] = func
 end

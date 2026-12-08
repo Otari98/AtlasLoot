@@ -5,7 +5,7 @@ AtlasLoot_Data["AtlasLootRepItems"] = {
         { 3, 22681, "INV_Jewelry_Ring_33", "=q3=Band of Piety", "=ds=#s13#" },
         { 4, 22680, "INV_Jewelry_Ring_01", "=q3=Band of Resolution", "=ds=#s13#" },
         { 5, 22688, "INV_Weapon_ShortBlade_03", "=q3=Verimonde's Last Resort", "=ds=#h3#, #w4#" },
-        { 6, 22679, "INV_Misc_Bag_17", "=q3=Supply Bag", "=ds=#m12# #e10#" },
+        { 6, 22679, "INV_Misc_Bag_17", "=q3=Supply Bag", "=ds=#e10#" },
         { 8, 22523, "INV_Misc_Token_ArgentDawn", "=q2=Insignia of the Dawn", "=ds=#e22#" },
         { 16, 22657, "INV_Jewelry_Amulet_04", "=q4=Amulet of the Dawn", "=ds=#s2#" },
         { 17, 22659, "INV_Jewelry_Amulet_04", "=q4=Medallion of the Dawn", "=ds=#s2#" },

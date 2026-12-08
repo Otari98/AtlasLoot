@@ -429,7 +429,7 @@ AL:RegisterTranslations("frFR", function() return {
     ["Smokywood Pastures Vendor"] = "Vendeurs de Gourmandises Fumebois",
     ["Solus the Eternal"] = "Solus l'Éternel",
     ["Sorcerer's Regalia"] = "Tenue de parade du sorcier",
-    ["Sothos and Jarien"] = "Sothos et Jarien",
+    ["Sothos & Jarien"] = "Sothos et Jarien",
     ["Soulcloth Embrace"] = "Etreinte d'âmétoffe",
     ["Soulforge Armor"] = "Armure d'Âmeforge",
     ["Spectral Citizen"] = "Citoyen spectral",

@@ -78,13 +78,13 @@ local TextMap = {
     ["#e33#"] = L["random colour"],
     ["#e34#"] = L["Toy"],
     -- Classes
-    ["#c1#"] = L["Druid"], -- =q13=#c1#
-    ["#c2#"] = L["Hunter"], -- =q14=#c2#
-    ["#c3#"] = L["Mage"], -- =q10=#c3#
+    ["#c1#"] = L["Druid"],   -- =q13=#c1#
+    ["#c2#"] = L["Hunter"],  -- =q14=#c2#
+    ["#c3#"] = L["Mage"],    -- =q10=#c3#
     ["#c4#"] = L["Paladin"], -- =q16=#c4#
-    ["#c5#"] = L["Priest"], -- =q9=#c5#
-    ["#c6#"] = L["Rogue"], -- =q12=#c6#
-    ["#c7#"] = L["Shaman"], -- =q15=#c7#
+    ["#c5#"] = L["Priest"],  -- =q9=#c5#
+    ["#c6#"] = L["Rogue"],   -- =q12=#c6#
+    ["#c7#"] = L["Shaman"],  -- =q15=#c7#
     ["#c8#"] = L["Warlock"], -- =q11=#c8#
     ["#c9#"] = L["Warrior"], -- =q17=#c9#
     -- Skill
@@ -110,6 +110,7 @@ local TextMap = {
     ["#p16#"] = L["Survival"],
     ["#p17#"] = L["Gardening"],
     ["#p18#"] = L["Jewelcrafting"],
+    ["#p19#"] = L["Skinning"],
     -- Reputation
     ["#r1#"] = L["Neutral"],
     ["#r2#"] = L["Friendly"],
@@ -148,13 +149,7 @@ local TextMap = {
     ["#m8#"] = L["Unique"],
     ["#m9#"] = L["Right Half"],
     ["#m10#"] = L["Left Half"],
-    ["#m11#"] = L["28 Slot Soul"],
-    ["#m12#"] = L["18 Slot"],
-    ["#m13#"] = L["10 Slot"],
-    ["#m14#"] = L["20 Slot"],
-    ["#m15#"] = L["22 Slot"],
     ["#m19#"] = L["Set"],
-    ["#m21#"] = L["16 Slot"],
     ["#m22#"] = L["Schematic: Field Repair Bot 74A"],
     ["#m23#"] = L["Container"],
     ["#m24#"] = L["Blacksmithing Plans"],
@@ -165,7 +160,6 @@ local TextMap = {
     ["#m34#"] = L["Use to purchase rewards"],
     ["#m35#"] = L["Fireworks"],
     ["#m36#"] = L["Used to summon boss"],
-    ["#m37#"] = L["24 Slot"],
     ["#m38#"] = L["Coin"],
     ["#m39#"] = L["Bijou"],
     ["#m40#"] = L["Doll"],
@@ -500,15 +494,15 @@ local TextMap = {
     ["=q6="] = RED_FONT_COLOR_CODE, -- red
     ["=q7="] = "|cff03c0f6", -- alliance rank color | "dropped by" colour
     ["=q8="] = "|cff2773ff", -- blue
-    ["=q9="] = "|cffffffff", -- priest colour
-    ["=q10="] = "|cff68ccef", -- mage colour
-    ["=q11="] = "|cff9382c9", -- warlock colour
-    ["=q12="] = "|cfffff468", -- rogue colour
-    ["=q13="] = "|cffff7c0a", -- druid colour
-    ["=q14="] = "|cffaad372", -- hunter colour
-    ["=q15="] = "|cff2773ff", -- shaman colour
-    ["=q16="] = "|cfff48cba", -- paladin colour
-    ["=q17="] = "|cffc69b6d", -- warrior colour
+    ["=q9="] = format("|cff%2x%2x%2x", RAID_CLASS_COLORS.PRIEST.r * 255, RAID_CLASS_COLORS.PRIEST.g * 255, RAID_CLASS_COLORS.PRIEST.b * 255),
+    ["=q10="] = format("|cff%2x%2x%2x", RAID_CLASS_COLORS.MAGE.r * 255, RAID_CLASS_COLORS.MAGE.g * 255, RAID_CLASS_COLORS.MAGE.b * 255),
+    ["=q11="] = format("|cff%2x%2x%2x", RAID_CLASS_COLORS.WARLOCK.r * 255, RAID_CLASS_COLORS.WARLOCK.g * 255, RAID_CLASS_COLORS.WARLOCK.b * 255),
+    ["=q12="] = format("|cff%2x%2x%2x", RAID_CLASS_COLORS.ROGUE.r * 255, RAID_CLASS_COLORS.ROGUE.g * 255, RAID_CLASS_COLORS.ROGUE.b * 255),
+    ["=q13="] = format("|cff%2x%2x%2x", RAID_CLASS_COLORS.DRUID.r * 255, RAID_CLASS_COLORS.DRUID.g * 255, RAID_CLASS_COLORS.DRUID.b * 255),
+    ["=q14="] = format("|cff%2x%2x%2x", RAID_CLASS_COLORS.HUNTER.r * 255, RAID_CLASS_COLORS.HUNTER.g * 255, RAID_CLASS_COLORS.HUNTER.b * 255),
+    ["=q15="] = format("|cff%2x%2x%2x", RAID_CLASS_COLORS.SHAMAN.r * 255, RAID_CLASS_COLORS.SHAMAN.g * 255, RAID_CLASS_COLORS.SHAMAN.b * 255),
+    ["=q16="] = format("|cff%2x%2x%2x", RAID_CLASS_COLORS.PALADIN.r * 255, RAID_CLASS_COLORS.PALADIN.g * 255, RAID_CLASS_COLORS.PALADIN.b * 255),
+    ["=q17="] = format("|cff%2x%2x%2x", RAID_CLASS_COLORS.WARRIOR.r * 255, RAID_CLASS_COLORS.WARRIOR.g * 255, RAID_CLASS_COLORS.WARRIOR.b * 255),
     ["=q18="] = "|cffFF6060", -- horde rank colour
     ["=ec1="] = "|cffFF8400",
     ["=ds="] = NORMAL_FONT_COLOR_CODE, -- default gold color

@@ -455,7 +455,7 @@ AL:RegisterTranslations("zhTW", function() return {
     ["Smokywood Pastures Vendor"] = "燻木牧場商人",
     ["Solus the Eternal"] = "智者索勒斯",
     ["Sorcerer's Regalia"] = "巫士套裝",
-    ["Sothos and Jarien"] = "索索斯及賈林",
+    ["Sothos & Jarien"] = "索索斯及賈林",
     ["Soulcloth Embrace"] = "靈魂布的擁抱",
     ["Soulforge Armor"] = "靈鑄護甲",
     ["Spectral Citizen"] = "鬼魂市民",

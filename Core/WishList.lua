@@ -100,16 +100,12 @@ function AtlasLoot.GetWishListSubheadingBoss(dataID)
     return bossName
 end
 
--- TODO: this is not translated
 function AtlasLoot.GetLootTableParentName(dataID)
     if not dataID then return end
     local name
-    for i, v in pairs(AtlasLoot_TableNamesBoss) do
-        for j, k in pairs(v) do
-            if dataID == j then
-                name = i
-                break
-            end
+    for parent, childs in pairs(AtlasLoot_TableNamesBoss) do
+        for key in pairs(childs) do
+            if dataID == key then name = parent; break end
         end
     end
     return name

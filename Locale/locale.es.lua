@@ -439,7 +439,7 @@ AL:RegisterTranslations("esES", function() return {
     ["Smokywood Pastures Vendor"] = "Vendedor de Pastos de Bosquehumeante",
     ["Solus the Eternal"] = "Solus l'Éternel",
     ["Sorcerer's Regalia"] = "Atavío de hechicero",
-    ["Sothos and Jarien"] = "Sothos y Jarien",
+    ["Sothos & Jarien"] = "Sothos y Jarien",
     ["Soulcloth Embrace"] = "Abrazo de paño de alma",
     ["Soulforge Armor"] = "Armadura Forjalma",
     ["Spectral Citizen"] = "Ciudadano espectral",

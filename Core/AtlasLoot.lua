@@ -1081,6 +1081,8 @@ function AtlasLoot.ItemButton_OnEnter(self)
             if text then
                 AtlasLootTooltip:AddLine(text, 1, 0.82, 0, true)
             end
+            AtlasLootTooltip.spellID = spellID
+            AtlasLoot.AddSourceLine(AtlasLootTooltip)
         end
         if AtlasLootCharDB.ItemIDs then
             AtlasLootTooltip:AddLine(L["SpellID:"].." "..spellID)

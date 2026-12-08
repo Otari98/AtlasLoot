@@ -153,7 +153,7 @@ AtlasLoot_Data["AtlasLootWorldEvents"] = {
         { 21, 22282, "INV_Shirt_Purple_01", "=q1=Purple Dinner Suit", "=q1=#m4# =ds=#s5#" },
     },
     Halloween1 = {
-        { 1, 20400, "INV_Misc_Food_59", "=q2=Pumpkin Bag", "=ds=#m21# #e10#" },
+        { 1, 20400, "INV_Misc_Food_59", "=q2=Pumpkin Bag", "=ds=#e10#" },
         { 3, 18633, "INV_Misc_Food_26", "=q1=Styleen's Sour Suckerpop", "=ds=#e2#" },
         { 4, 18632, "INV_Misc_Food_30", "=q1=Moonbrook Riot Taffy", "=ds=#e2#" },
         { 5, 18635, "INV_Misc_Food_27", "=q1=Bellara's Nutterbar", "=ds=#e2#" },

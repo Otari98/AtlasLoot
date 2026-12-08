@@ -285,7 +285,7 @@ AL:RegisterTranslations("koKR", function() return {
     ["Show Minimap Button"] = "미니맵버튼 보이기",
     ["Skin of the Great Sandworm"] = "거대한 미늘벌레의 가죽",
     ["Sorcerer's Regalia"] = "마술사의 의복",
-    ["Sothos and Jarien"] = "소도스와 자리엔",
+    ["Sothos & Jarien"] = "소도스와 자리엔",
     ["Soulcloth Embrace"] = "영혼매듭 예복",
     ["Soulforge Armor"] = "성령의 갑옷",
     ["Spellstrike Infusion"] = "마법 강타의 마력",

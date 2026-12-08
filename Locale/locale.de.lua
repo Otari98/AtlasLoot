@@ -421,7 +421,7 @@ AL:RegisterTranslations("deDE", function() return {
     ["Smokywood Pastures Vendor"] = "Kokelwälder Händler",
     ["Solus the Eternal"] = "Solus der Ewige",
     ["Sorcerer's Regalia"] = "Ornat der Zauberkünste",
-    ["Sothos and Jarien"] = "Sothos und Jarien",
+    ["Sothos & Jarien"] = "Sothos und Jarien",
     ["Soulcloth Embrace"] = "Seelenstoffumarmung",
     ["Soulforge Armor"] = "Rüstung der Seelenschmiede",
     ["Spectral Citizen"] = "Spektraler Bürger",

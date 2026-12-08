@@ -455,7 +455,7 @@ AL:RegisterTranslations("ruRU", function() return {
     ["Smokywood Pastures Vendor"] = "Smokywood Pastures Vendor",
     ["Solus the Eternal"] = "Solus the Eternal",
     ["Sorcerer's Regalia"] = "Sorcerer's Regalia",
-    ["Sothos and Jarien"] = "Sothos and Jarien",
+    ["Sothos & Jarien"] = "Sothos & Jarien",
     ["Soulcloth Embrace"] = "Soulcloth Embrace",
     ["Soulforge Armor"] = "Soulforge Armor",
     ["Spectral Citizen"] = "Spectral Citizen",

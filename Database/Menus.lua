@@ -1107,7 +1107,7 @@ AtlasLoot_HewdropDown_SubTables = {
         { L["Cannon Master Willey"], "STRATCannonMasterWilley" },
         { L["Archivist Galford"], "STRATArchivistGalford" },
         { L["Balnazzar"], "STRATBalnazzar" },
-        { L["Sothos"].." & "..L["Jarien"], "STRATSothosJarien" },
+        { L["Sothos & Jarien"], "STRATSothosJarien" },
         { L["Stonespine"].." ("..L["Rare"]..")", "STRATStonespine" },
         { L["Baroness Anastari"], "STRATBaronessAnastari" },
         { L["Black Guard Swordsmith"], "STRATBlackGuardSwordsmith" },
