@@ -3461,7 +3461,12 @@
         Back_Page = "SETMENU",
     },
     ["Mounts4"] = {
+        Next_Page = "Mounts5",
         Prev_Page = "Mounts3",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts5"] = {
+        Prev_Page = "Mounts4",
         Back_Page = "SETMENU",
     },
     ["RarePets1"] = {
