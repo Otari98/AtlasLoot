@@ -1,3 +1,5 @@
+local L = AtlasLoot.L
+
 AtlasLoot_Data["AtlasLootSetItems"] = {
     GreymaneArmorC = { { 61313, 61324, 61376, 61378, 61377, 61379 } },
     MedivhsClaritySetC = { { 55094, 61251 } },
@@ -1611,7 +1613,7 @@ AtlasLoot_Data["AtlasLootSetItems"] = {
     },
     -- Mount collection. Faction-locked mounts are grouped side by side, as in PvP Armor Sets.
     Mounts1 = {
-        { 1, 0, "", "=q6="..BLUE..L["Alliance"], "" },
+        { 1, 0, "", "=q8=#m7#", "" },
         { 2, 81233, "Ability_Mount_MountainRam", "=q4=Armored Ironforge Ram", "=ds=#e7#, Ironforge - Exalted" },
         { 3, 81225, "Ability_Mount_RidingHorse", "=q4=Armored Stormwind Warhorse", "=ds=#e7#, Stormwind - Exalted" },
         { 4, 81192, "INV_Misc_Gear_01", "=q4=Black Scrapforged Mechaspider", "=ds=#e7#, Gnomeregan Exiles - Exalted" },
@@ -1626,7 +1628,7 @@ AtlasLoot_Data["AtlasLootSetItems"] = {
         { 13, 18242, "Ability_Mount_Blackpanther", "=q4=Reins of the Black War Tiger", "=ds=#e7#, PvP - Alliance" },
         { 14, 19030, "Ability_Mount_MountainRam", "=q4=Stormpike Battle Charger", "=ds=#e7#, Alterac Valley - Stormpike Guard" },
         { 15, 13086, "Ability_Mount_PinkTiger", "=q4=Reins of the Winterspring Frostsaber", "=ds=#e7#, Wintersaber Trainers" },
-        { 16, 0, "", "=q6="..RED..L["Horde"], "" },
+        { 16, 0, "", "=q6=#m6#", "" },
         { 17, 81182, "Ability_Mount_Raptor", "=q4=Armored Darkspear Raptor", "=ds=#e7#, Darkspear Trolls - Exalted" },
         { 18, 81244, "Ability_Mount_Undeadhorse", "=q4=Armored Ebon Deathcharger", "=ds=#e7#, Undercity - Exalted" },
         { 19, 81245, "Ability_Mount_Undeadhorse", "=q4=Armored Crimson Deathcharger", "=ds=#e7#, Undercity - Exalted" },
@@ -1643,7 +1645,7 @@ AtlasLoot_Data["AtlasLootSetItems"] = {
         { 30, 19029, "INV_Misc_Horn_01", "=q4=Horn of the Frostwolf Howler", "=ds=#e7#, Alterac Valley - Frostwolf Clan" },
     },
     Mounts2 = {
-        { 1, 0, "", "=q6="..BLUE..L["Alliance"], "" },
+        { 1, 0, "", "=q8=#m7#", "" },
         { 2, 5656, "Ability_Mount_RidingHorse", "=q3=Brown Horse", "=ds=#e7#, Stormwind" },
         { 3, 5655, "Ability_Mount_RidingHorse", "=q3=Chestnut Mare", "=ds=#e7#, Stormwind" },
         { 4, 12354, "Ability_Mount_RidingHorse", "=q3=Palomino Stallion", "=ds=#e7#, Stormwind" },
@@ -1658,7 +1660,7 @@ AtlasLoot_Data["AtlasLootSetItems"] = {
         { 13, 18787, "Ability_Mount_MountainRam", "=q4=Armored Gray Ram", "=ds=#e7#, Ironforge" },
         { 14, 18785, "Ability_Mount_MountainRam", "=q4=Armored White Ram", "=ds=#e7#, Ironforge" },
         { 15, 8629, "Ability_Mount_BlackPanther", "=q3=Striped Nightsaber", "=ds=#e7#, Darnassus" },
-        { 16, 0, "", "=q6="..RED..L["Horde"], "" },
+        { 16, 0, "", "=q6=#m6#", "" },
         { 17, 5668, "Ability_Mount_BlackDireWolf", "=q3=Brown Wolf", "=ds=#e7#, Orgrimmar" },
         { 18, 1132, "Ability_Mount_WhiteDireWolf", "=q3=Timber Wolf", "=ds=#e7#, Orgrimmar" },
         { 19, 8591, "Ability_Mount_Raptor", "=q3=Turquoise Raptor", "=ds=#e7#, Darkspear Trolls" },
@@ -1675,7 +1677,7 @@ AtlasLoot_Data["AtlasLootSetItems"] = {
         { 30, 13335, "Ability_Mount_Undeadhorse", "=q4=Deathcharger's Reins", "=ds=#e7#, Undercity" },
     },
     Mounts3 = {
-        { 1, 0, "", "=q6="..BLUE..L["Alliance"], "" },
+        { 1, 0, "", "=q8=#m7#", "" },
         { 2, 8595, "Ability_Mount_Mechastrider", "=q3=Blue Mechanostrider", "=ds=#e7#, Gnomeregan Exiles" },
         { 3, 13321, "Ability_Mount_Mechastrider", "=q3=Green Mechanostrider", "=ds=#e7#, Gnomeregan Exiles" },
         { 4, 13322, "Ability_Mount_Mechastrider", "=q3=Unpainted Mechanostrider", "=ds=#e7#, Gnomeregan Exiles" },
@@ -1687,14 +1689,14 @@ AtlasLoot_Data["AtlasLootSetItems"] = {
         { 10, 18767, "Ability_Mount_BlackPanther", "=q4=Armored Mistsaber", "=ds=#e7#, Darnassus" },
         { 11, 18768, "Ability_Mount_BlackPanther", "=q4=Armored Stormsaber", "=ds=#e7#, Darnassus" },
         { 12, 30005, "Ability_Hunter_Pet_Crocolisk", "=q3=Swamp Riding Crocolisk", "=ds=#e7#, Draenei Exiles" },
-        { 16, 0, "", "=q6="..RED..L["Horde"], "" },
+        { 16, 0, "", "=q6=#m6#", "" },
         { 17, 81237, "Ability_Mount_Kodo_01", "=q4=Chieftain's Kodo", "=ds=#e7#, Thunder Bluff - Exalted" },
         { 18, 81226, "Ability_Hunter_Pet_Bear", "=q4=Armored Brown Bear", "=ds=#e7#, Revantusk Trolls - Exalted" },
         { 19, 80433, "Ability_Druid_DemoralizingRoar", "=q4=Black Bear", "=ds=#e7#, Revantusk Trolls" },
         { 20, 80438, "Ability_Druid_DemoralizingRoar", "=q4=Brown Bear", "=ds=#e7#, Revantusk Trolls" },
     },
     Mounts4 = {
-        { 1, 0, "", "=q6="..L["Both Factions"], "" },
+        { 1, 0, "", L["Both Factions"], "" },
         { 2, 21176, "INV_Misc_QirajiCrystal_05", "=q5=Black Qiraji Resonating Crystal", "=ds=#e7#, Ahn'Qiraj - Scarab Lord" },
         { 3, 21218, "INV_Misc_QirajiCrystal_04", "=q3=Blue Qiraji Resonating Crystal", "=ds=#e7#, Temple of Ahn'Qiraj" },
         { 4, 21323, "INV_Misc_QirajiCrystal_03", "=q3=Green Qiraji Resonating Crystal", "=ds=#e7#, Temple of Ahn'Qiraj" },
