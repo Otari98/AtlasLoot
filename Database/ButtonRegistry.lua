@@ -3446,6 +3446,29 @@
     ["RareMounts"] = {
         Back_Page = "SETMENU",
     },
+    ["Mounts1"] = {
+        Next_Page = "Mounts2",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts2"] = {
+        Next_Page = "Mounts3",
+        Prev_Page = "Mounts1",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts3"] = {
+        Next_Page = "Mounts4",
+        Prev_Page = "Mounts2",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts4"] = {
+        Next_Page = "Mounts5",
+        Prev_Page = "Mounts3",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts5"] = {
+        Prev_Page = "Mounts4",
+        Back_Page = "SETMENU",
+    },
     ["RarePets1"] = {
         Next_Page = "RarePets2",
         Back_Page = "SETMENU",

@@ -386,6 +386,8 @@ AL:RegisterTranslations("ruRU", function() return {
     ["Rare Fish"] = "Редкая Рыба",
     ["Rare Fish Rewards"] = "Rare Fish Rewards",
     ["Rare Mounts"] = "Редкий Транспорт",
+    ["Mounts"] = "Транспорт",
+    ["Both Factions"] = "Обе фракции",
     ["Rare Set"] = "Редкие Комплекты",
     ["Razorfen Spearhide"] = "Razorfen Spearhide",
     ["Red Scepter Shard"] = "Red Scepter Shard",

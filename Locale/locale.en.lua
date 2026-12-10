@@ -1206,6 +1206,8 @@ AL:RegisterTranslations("enUS", function() return {
     ["Rare Fish"] = true,
     ["Rare Fish Rewards"] = true,
     ["Rare Mounts"] = true,
+    ["Mounts"] = true,
+    ["Both Factions"] = true,
     ["Rare Pets"] = true,
     ["Rare Set"] = true,
     ["Ras Frostwhisper"] = true,
