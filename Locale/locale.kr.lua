@@ -242,6 +242,8 @@ AL:RegisterTranslations("koKR", function() return {
     ["Random Boss Loot"] = "렌덤 보스 루팅",
     ["Rare"] = "Rare",
     ["Rare Mounts"] = "희귀 탈 것",
+    ["Mounts"] = "탈것",
+    ["Both Factions"] = "양 진영",
     ["Rare Set"] = "희귀 세트",
     ["Red Scepter Shard"] = "붉은색 홀 파편",
     ["Redemption Armor"] = "구원의 갑옷",

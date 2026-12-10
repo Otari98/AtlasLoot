@@ -358,6 +358,8 @@ AL:RegisterTranslations("deDE", function() return {
     ["Rare Fish"] = "Besondere Fische",
     ["Rare Fish Rewards"] = "Besonderer Fisch - Belohnungen",
     ["Rare Mounts"] = "Seltene Reittiere",
+    ["Mounts"] = "Reittiere",
+    ["Both Factions"] = "Beide Fraktionen",
     ["Rare Set"] = "Seltenes Set",
     ["Razorfen Spearhide"] = "Speerträger der Klingenhauer",
     ["Red Scepter Shard"] = "Roter Szeptersplitter",

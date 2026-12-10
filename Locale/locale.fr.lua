@@ -368,6 +368,8 @@ AL:RegisterTranslations("frFR", function() return {
     ["Rare Fish"] = "Poissons rares",
     ["Rare Fish Rewards"] = "Récompenses des poissons rares",
     ["Rare Mounts"] = "Montures rares",
+    ["Mounts"] = "Montures",
+    ["Both Factions"] = "Les deux factions",
     ["Rare Set"] = "Set Supérieur",
     ["Razorfen Spearhide"] = "Lanceur de Tranchebauge",
     ["Red Scepter Shard"] = "Fragment de sceptre rouge",

@@ -386,6 +386,8 @@ AL:RegisterTranslations("zhCN", function() return {
     ["Rare Fish"] = "稀有鱼种",
     ["Rare Fish Rewards"] = "稀有鱼种奖励",
     ["Rare Mounts"] = "稀有坐骑",
+    ["Mounts"] = "坐骑",
+    ["Both Factions"] = "双方阵营",
     ["Rare Set"] = "精良级套装",
     ["Razorfen Spearhide"] = "剃刀沼泽刺鬃守卫",
     ["Red Scepter Shard"] = "红色节杖碎片",
