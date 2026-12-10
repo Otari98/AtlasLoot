@@ -9,9 +9,126 @@ function SetTooltipMoney(frame, money)
     end
 end
 
+local function setLinePattern(format, textPattern)
+    local pattern = string.gsub(format, "(%p)", "%%%1")
+    pattern = string.gsub(pattern, "%%%%s", textPattern or ".+")
+    pattern = string.gsub(pattern, "%%%%d", function() return "(%d+)" end)
+    return "^%s*"..pattern.."%s*$"
+end
+
+local setNamePattern = setLinePattern(ITEM_SET_NAME or "%s (%d/%d)", "(.+)")
+local setBonusPattern = setLinePattern(ITEM_SET_BONUS or "Set: %s")
+local inactiveSetBonusPattern = setLinePattern(ITEM_SET_BONUS_GRAY or "(%d) Set: %s")
+
+local function stripTooltipColors(text)
+    return (string.gsub(string.gsub(text, "|c%x%x%x%x%x%x%x%x", ""), "|r", ""))
+end
+
+local function isSetBonusLine(text)
+    return string.find(text, setBonusPattern) or string.find(text, inactiveSetBonusPattern)
+end
+
+local function getLocalizedSetName(itemID, reference)
+    if C_Item and type(C_Item.GetItemSetInfo) == "function" then
+        local set = C_Item.GetItemSetInfo(reference.id)
+        if set and set.items then
+            for _, memberID in ipairs(set.items) do
+                if memberID == itemID then return set.name end
+            end
+        end
+    end
+end
+
+local function hasNativeTier3Bonuses(tooltip, itemID, reference, referenceTitle)
+    local tooltipName = tooltip:GetName()
+    local matchingSet
+    for i = 1, tooltip:NumLines() do
+        local line = _G[tooltipName.."TextLeft"..i]
+        local text = stripTooltipColors(line and line:IsShown() and line:GetText() or "")
+        local _, _, setName = string.find(text, setNamePattern)
+        if setName then
+            matchingSet = not reference or setName == reference.name or setName == getLocalizedSetName(itemID, reference)
+        elseif text == referenceTitle then
+            matchingSet = false
+        elseif matchingSet and isSetBonusLine(text) then
+            return true
+        end
+    end
+    return false
+end
+
+local function hideTier3SetSection(tooltip, referenceTitle)
+    local tooltipName = tooltip:GetName()
+    local lines = {}
+    local piecesRemaining = 0
+    local removedSetLine
+
+    for i = 1, tooltip:NumLines() do
+        local left = _G[tooltipName.."TextLeft"..i]
+        local right = _G[tooltipName.."TextRight"..i]
+        local text = left and left:IsShown() and left:GetText() or ""
+        local rightText = right and right:IsShown() and right:GetText() or ""
+        local plainText = stripTooltipColors(text)
+        local _, _, _, _, setSize = string.find(plainText, setNamePattern)
+        local isSetBonus = plainText == referenceTitle or isSetBonusLine(plainText)
+        local hasText = string.find(plainText, "%S")
+
+        if setSize or isSetBonus or piecesRemaining > 0 then
+            removedSetLine = true
+            if setSize then
+                piecesRemaining = tonumber(setSize)
+            elseif isSetBonus then
+                piecesRemaining = 0
+            elseif hasText then
+                piecesRemaining = piecesRemaining - 1
+            end
+            local lastLine = lines[table.getn(lines)]
+            if lastLine and lastLine.blank then table.remove(lines) end
+        else
+            local r, g, b = 1, 1, 1
+            if left then r, g, b = left:GetTextColor() end
+            if rightText ~= "" then
+                local rr, rg, rb = right:GetTextColor()
+                table.insert(lines, { text, r, g, b, rightText, rr, rg, rb })
+            else
+                table.insert(lines, { text, r, g, b, blank = not hasText })
+            end
+        end
+    end
+
+    if not removedSetLine or table.getn(lines) == 0 then return end
+    local itemID, spellID, money = tooltip.itemID, tooltip.spellID, tooltip.tooltipMoney
+    tooltip:ClearLines()
+    tooltip.itemID, tooltip.spellID, tooltip.tooltipMoney = itemID, spellID, money
+    for _, line in ipairs(lines) do
+        if line[5] then
+            tooltip:AddDoubleLine(line[1], line[5], line[2], line[3], line[4], line[6], line[7], line[8])
+        else
+            tooltip:AddLine(line[1] ~= "" and line[1] or " ", line[2], line[3], line[4], 1)
+        end
+    end
+end
+
 function AtlasLoot.AddSourceLine(tooltip)
+    local itemID = tonumber(tooltip.itemID) or 0
+    -- Keep matching client set bonuses and use the labeled reference when they are missing.
+    if (tooltip == AtlasLootTooltip or tooltip == AtlasLootTooltip2) and AtlasLoot.Tier3Items[itemID]
+        and tooltip:NumLines() > 0 then
+        local reference = AtlasLoot.Tier3SetReferences[itemID]
+        local title = reference and "Turtle WoW reference - "..reference.name or "Turtle WoW reference unavailable"
+        if not hasNativeTier3Bonuses(tooltip, itemID, reference, title) then
+            hideTier3SetSection(tooltip, title)
+            tooltip:AddLine(" ")
+            tooltip:AddLine(title, 1, 0.82, 0, 1)
+            if reference then
+                for _, bonus in ipairs(reference) do
+                    local text = string.format("(%d) Set: %s", bonus[1], bonus[2])
+                    tooltip:AddLine(text, 0.8, 0.8, 0.8, 1)
+                end
+            end
+        end
+    end
     if AtlasLootCharDB.ShowSource then
-        local itemID = tonumber(tooltip.itemID) or 0
         local spellID = tonumber(tooltip.spellID) or 0
         if itemID > 0 or spellID > 0 then
             local source = AtlasLoot.TooltipStringsItem[itemID] or AtlasLoot.TooltipStringsSpell[spellID]
@@ -37,7 +154,7 @@ function AtlasLoot.HookTooltip(tooltip)
     if type(tooltip.HookScript) == "function" then
         tooltip:HookScript("OnTooltipSetItem", function(self)
             local itemName, itemLink, itemID = self:GetItem()
-            self.itemID = itemID
+            self.itemID = itemID or AtlasLoot.GetIDFromItemLink(itemLink)
         end)
         tooltip:HookScript("OnTooltipSetSpell", function(self)
             local name, rank, spellID = self:GetSpell()

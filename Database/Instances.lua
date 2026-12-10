@@ -5472,7 +5472,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "20%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22368, "INV_Misc_Desecrated_ClothShoulder", "=q4=Desecrated Shoulderpads", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22515, 47220, 22499, 47100, 22507, 47298 },
+            { 22515, 47220, 33163, 22499, 47100, 22507, 47298 },
         },
         },
         { 5, 22361, "INV_Misc_Desecrated_MailShoulder", "=q4=Desecrated Spaulders", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5495,7 +5495,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "20%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22368, "INV_Misc_Desecrated_ClothShoulder", "=q4=Desecrated Shoulderpads", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22515, 47220, 22499, 47100, 22507, 47298 },
+            { 22515, 47220, 33163, 22499, 47100, 22507, 47298 },
         },
         },
         { 5, 22361, "INV_Misc_Desecrated_MailShoulder", "=q4=Desecrated Spaulders", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5523,19 +5523,19 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 7, 23075, "INV_Armor_Shield_Naxxramas_D_01", "=q4=Death's Bargain", "=ds=#w8#", "20%" },
         { 8, 22813, "INV_Sword_46", "=q4=Claymore of Unholy Might", "=ds=#h2#, #w10#", "20%" },
         { 16, 22368, "INV_Misc_Desecrated_ClothShoulder", "=q4=Desecrated Shoulderpads", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22515, 47220, 22499, 47100, 22507, 47298 },
+            { 22515, 47220, 33163, 22499, 47100, 22507, 47298 },
         },
         },
         { 17, 22369, "INV_Misc_Desecrated_ClothBracer", "=q4=Desecrated Bindings", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "8%", nil, {
-            { 22519, 47222, 22503, 47102, 22511, 22511 },
+            { 22519, 47222, 33165, 22503, 47102, 22511, 47300 },
         },
         },
         { 18, 22370, "INV_Misc_Desecrated_ClothBelt", "=q4=Desecrated Belt", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "8%", nil, {
-            { 22518, 47224, 22502, 47104, 22510, 22510 },
+            { 22518, 47224, 33167, 22502, 47104, 22510, 47302 },
         },
         },
         { 19, 22372, "INV_Misc_Desecrated_ClothBoots", "=q4=Desecrated Sandals", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "8%", nil, {
-            { 22516, 47226, 22500, 47106, 22508, 47304 },
+            { 22516, 47226, 33169, 22500, 47106, 22508, 47304 },
         },
         },
         { 20, 22361, "INV_Misc_Desecrated_MailShoulder", "=q4=Desecrated Spaulders", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5583,7 +5583,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "30%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22367, "INV_Misc_Desecrated_ClothHelm", "=q4=Desecrated Circlet", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22514, 47219, 22498, 47099, 22506, 47297, },
+            { 22514, 47219, 33162, 22498, 47099, 22506, 47297 },
         },
         },
         { 5, 22360, "INV_Misc_Desecrated_MailHelm", "=q4=Desecrated Headpiece", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5606,7 +5606,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "20%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22369, "INV_Misc_Desecrated_ClothBracer", "=q4=Desecrated Bindings", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22519, 47222, 22503, 47102, 22511, 22511 },
+            { 22519, 47222, 33165, 22503, 47102, 22511, 47300 },
         },
         },
         { 5, 22362, "INV_Misc_Desecrated_MailBracer", "=q4=Desecrated Wristguards", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5629,7 +5629,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "30%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22369, "INV_Misc_Desecrated_ClothBracer", "=q4=Desecrated Bindings", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22519, 47222, 22503, 47102, 22511, 22511 },
+            { 22519, 47222, 33165, 22503, 47102, 22511, 47300 },
         },
         },
         { 5, 22362, "INV_Misc_Desecrated_MailBracer", "=q4=Desecrated Wristguards", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5652,7 +5652,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "30%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22371, "INV_Misc_Desecrated_ClothGlove", "=q4=Desecrated Gloves", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22517, 47223, 22501, 47103, 22509, 47301 },
+            { 22517, 47223, 33166, 22501, 47103, 22509, 47301 },
         },
         },
         { 5, 22364, "INV_Misc_Desecrated_MailGlove", "=q4=Desecrated Handguards", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5677,7 +5677,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "30%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22372, "INV_Misc_Desecrated_ClothBoots", "=q4=Desecrated Sandals", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22516, 47226, 22500, 47106, 22508, 47304 },
+            { 22516, 47226, 33169, 22500, 47106, 22508, 47304 },
         },
         },
         { 5, 22365, "INV_Misc_Desecrated_MailBoots", "=q4=Desecrated Boots", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5701,7 +5701,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "30%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22372, "INV_Misc_Desecrated_ClothBoots", "=q4=Desecrated Sandals", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22516, 47226, 22500, 47106, 22508, 47304 },
+            { 22516, 47226, 33169, 22500, 47106, 22508, 47304 },
         },
         },
         { 5, 22365, "INV_Misc_Desecrated_MailBoots", "=q4=Desecrated Boots", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5724,7 +5724,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "30%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22351, "INV_Misc_Desecrated_ClothChest", "=q4=Desecrated Robe", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22512, 47221, 22496, 47101, 22504, 47299 },
+            { 22512, 47221, 33164, 22496, 47101, 22504, 47299 },
         },
         },
         { 5, 22350, "INV_Misc_Desecrated_MailChest", "=q4=Desecrated Tunic", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5748,7 +5748,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "30%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22370, "INV_Misc_Desecrated_ClothBelt", "=q4=Desecrated Belt", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "8%", nil, {
-            { 22518, 47224, 22502, 47104, 22510, 22510 },
+            { 22518, 47224, 33167, 22502, 47104, 22510, 47302 },
         },
         },
         { 5, 22363, "INV_Misc_Desecrated_MailBelt", "=q4=Desecrated Girdle", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "8%", nil, {
@@ -5773,7 +5773,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "30%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22370, "INV_Misc_Desecrated_ClothBelt", "=q4=Desecrated Belt", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "8%", nil, {
-            { 22518, 47224, 22502, 47104, 22510, 22510 },
+            { 22518, 47224, 33167, 22502, 47104, 22510, 47302 },
         },
         },
         { 5, 22363, "INV_Misc_Desecrated_MailBelt", "=q4=Desecrated Girdle", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "8%", nil, {
@@ -5796,7 +5796,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         { 1, 22726, "INV_Qiraj_JewelBlessed", "=q5=Splinter of Atiesh", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#=ds=, =q13=#c1#", "30%" },
         { 2, 22727, "INV_Staff_20", "=q5=Frame of Atiesh", "=ds=#m2#" },
         { 4, 22366, "INV_Misc_Desecrated_ClothPants", "=q4=Desecrated Leggings", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 22513, 47225, 22497, 47105, 22505, 47303 },
+            { 22513, 47225, 33168, 22497, 47105, 22505, 47303 },
         },
         },
         { 5, 22359, "INV_Misc_Desecrated_MailPants", "=q4=Desecrated Legguards", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
@@ -5851,7 +5851,7 @@ AtlasLoot_Data["AtlasLootItems"] = {
         },
         },
         { 17, 55582, "INV_Jewelry_Ring_27", "=q4=Desecrated Loop", "=q9=#c5#=ds=, =q10=#c3#=ds=, =q11=#c8#", "33%", nil, {
-            { 23061, 47227, 23062, 47107, 23063, 47305 },
+            { 23061, 47227, 33170, 23062, 47107, 23063, 47305 },
         },
         },
         { 18, 55583, "INV_Jewelry_Ring_16", "=q4=Desecrated Signet", "=q16=#c4#=ds=, =q14=#c2#=ds=, =q15=#c7#=ds=, =q13=#c1#", "33%", nil, {
