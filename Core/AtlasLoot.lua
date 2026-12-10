@@ -890,6 +890,21 @@ function AtlasLoot.ItemButton_OnLoad(self)
     self.elapsed = TOOLTIP_UPDATE_TIME
 end
 
+local function setTier3ItemTooltip(tooltip, itemID, item, cached)
+    if cached then
+        tooltip:SetHyperlink("item:"..itemID..":0:0:0")
+        if tooltip:NumLines() > 0 then return end
+    end
+
+    tooltip:ClearLines()
+    tooltip:SetText(AtlasLoot.DecompressText(item[4]))
+    tooltip:AddLine("Item stats unavailable", 0.8, 0.8, 0.8)
+    tooltip.itemID = itemID
+    tooltip.spellID = nil
+    tooltip.tooltipMoney = 0
+    AtlasLoot.AddSourceLine(tooltip)
+end
+
 local stringArgs = {}
 function AtlasLoot.ItemButton_OnEnter(self)
     if not (self.itemID and self.itemID ~= 0) then
@@ -907,8 +922,9 @@ function AtlasLoot.ItemButton_OnEnter(self)
     if isItem then
         local name, link, quality = GetItemInfo(self.itemID)
         local _, _, _, color = GetItemQualityColor(quality or 1)
-        -- Lootlink tooltips
-        if AtlasLootCharDB.LootlinkTT then
+        local tier3Item = AtlasLoot.Tier3Items[tonumber(self.itemID)]
+        -- Tier 3 previews use the game tooltip so they can fall back to bundled data.
+        if not tier3Item and AtlasLootCharDB.LootlinkTT then
             -- If we have seen the item, use the game tooltip to minimise same name item problems
             if name then
                 AtlasLootTooltip:SetOwner(self, "ANCHOR_RIGHT", -(self:GetWidth() / 2), 24)
@@ -939,7 +955,7 @@ function AtlasLoot.ItemButton_OnEnter(self)
                 AtlasLootTooltip:Show()
             end
             -- Item Sync tooltips
-        elseif AtlasLootCharDB.ItemSyncTT then
+        elseif not tier3Item and AtlasLootCharDB.ItemSyncTT then
             ItemSync:ButtonEnter()
             if AtlasLootCharDB.ItemIDs then
                 GameTooltip:AddLine(L["ItemID:"].." "..self.itemID)
@@ -951,10 +967,16 @@ function AtlasLoot.ItemButton_OnEnter(self)
             -- Default game tooltips
         else
             AtlasLootTooltip:SetOwner(self, "ANCHOR_RIGHT", -(self:GetWidth() / 2), 24)
-            if GetItemInfo(self.itemID) then
+            if tier3Item then
+                setTier3ItemTooltip(AtlasLootTooltip, self.itemID, tier3Item, name)
+            elseif name then
                 AtlasLootTooltip:SetHyperlink("item:"..self.itemID..":0:0:0")
             else
                 AtlasLootTooltip:SetText(L["Retrieving item information"], RED_FONT_COLOR.r, RED_FONT_COLOR.g, RED_FONT_COLOR.b)
+                if AtlasLootCharDB.ShowSource and AtlasLoot.BoERecipeItems[self.itemID] then
+                    AtlasLootTooltip.itemID, AtlasLootTooltip.spellID, AtlasLootTooltip.tooltipMoney = self.itemID, nil, 0
+                    AtlasLoot.AddSourceLine(AtlasLootTooltip)
+                end
             end
             if AtlasLootCharDB.ItemIDs then
                 AtlasLootTooltip:AddLine(L["ItemID:"].." "..self.itemID)
@@ -1334,6 +1356,13 @@ function AtlasLoot.ShowContainerFrame(self)
             itemButton.itemIDExtra = AtlasLoot.GetItemSubtext(itemID)
             itemButton.dressingroomID = itemID
             local _, _, quality, _, _, _, _, _, tex = GetItemInfo(itemID)
+            if not tex then
+                local tier3Item = AtlasLoot.Tier3Items[itemID]
+                if tier3Item then
+                    tex = "Interface\\Icons\\"..tier3Item[3]
+                    quality = 4
+                end
+            end
             local r, g, b = 1, 1, 1
             if quality then
                 r, g, b = GetItemQualityColor(quality)
@@ -1372,8 +1401,13 @@ function AtlasLoot.ContainerItem_OnEnter(self)
     if not itemID then return end
 
     AtlasLootTooltip:SetOwner(self, "ANCHOR_RIGHT", -(self:GetWidth() / 4), -(self:GetHeight() / 4))
-    AtlasLootTooltip:SetHyperlink("item:"..itemID)
-    AtlasLootTooltip.itemID = itemID
+    local tier3Item = AtlasLoot.Tier3Items[itemID]
+    if tier3Item then
+        setTier3ItemTooltip(AtlasLootTooltip, itemID, tier3Item, GetItemInfo(itemID))
+    else
+        AtlasLootTooltip:SetHyperlink("item:"..itemID)
+        AtlasLootTooltip.itemID = itemID
+    end
     if AtlasLootCharDB.ItemIDs then
         AtlasLootTooltip:AddLine(L["ItemID:"].." "..itemID)
     end
@@ -1395,7 +1429,13 @@ end
 function AtlasLoot.ContainerItem_OnClick(self, button)
     local itemID = self.itemID
     local name, link, quality, _, _, _, _, _, tex = GetItemInfo(itemID or 0)
-    if not name then return end
+    if not name then
+        if AtlasLoot.Tier3Items[itemID] and button == "LeftButton"
+            and not (IsShiftKeyDown() or IsControlKeyDown() or IsAltKeyDown()) then
+            AtlasLoot.ContainerItem_OnEnter(self)
+        end
+        return
+    end
 
     local _, _, _, color = GetItemQualityColor(quality)
     tex = string.gsub(tex, "Interface\\Icons\\", "")

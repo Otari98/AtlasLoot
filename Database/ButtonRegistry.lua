@@ -3446,6 +3446,69 @@
     ["RareMounts"] = {
         Back_Page = "SETMENU",
     },
+    ["Mounts1"] = {
+        Next_Page = "Mounts2",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts2"] = {
+        Next_Page = "Mounts3",
+        Prev_Page = "Mounts1",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts3"] = {
+        Next_Page = "MountsFactionVendors",
+        Prev_Page = "Mounts2",
+        Back_Page = "SETMENU",
+    },
+    ["MountsFactionVendors"] = {
+        Next_Page = "MountsFactionReputations",
+        Prev_Page = "Mounts3",
+        Back_Page = "SETMENU",
+    },
+    ["MountsFactionReputations"] = {
+        Next_Page = "MountsPvP",
+        Prev_Page = "MountsFactionVendors",
+        Back_Page = "SETMENU",
+    },
+    ["MountsPvP"] = {
+        Next_Page = "Mounts4",
+        Prev_Page = "MountsFactionReputations",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts4"] = {
+        Next_Page = "Mounts5",
+        Prev_Page = "MountsPvP",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts5"] = {
+        Next_Page = "Mounts6",
+        Prev_Page = "Mounts4",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts6"] = {
+        Next_Page = "Mounts7",
+        Prev_Page = "Mounts5",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts7"] = {
+        Next_Page = "Mounts8",
+        Prev_Page = "Mounts6",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts8"] = {
+        Next_Page = "Mounts9",
+        Prev_Page = "Mounts7",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts9"] = {
+        Next_Page = "Mounts10",
+        Prev_Page = "Mounts8",
+        Back_Page = "SETMENU",
+    },
+    ["Mounts10"] = {
+        Prev_Page = "Mounts9",
+        Back_Page = "SETMENU",
+    },
     ["RarePets1"] = {
         Next_Page = "RarePets2",
         Back_Page = "SETMENU",

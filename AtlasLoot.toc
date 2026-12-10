@@ -1,9 +1,8 @@
 ## Interface: 11200
 ## Title: AtlasLoot |cff7fff7f TurtleWOW|r
 ## Notes: Shows possible loot from dungeon bosses and other sources.
-## Author: Otari (overhaul/revamp, menu changes, bugfixes/updates), Lexie (Turtle WoW fixes/updates), Pepopo, MarcelineVQ (Kara40 loot), Shagu
-## LegacyAuthor: Daviesh, Pompa (Turtle WoW World Bosses), Xerron (Turtle WoW World Bosses), Gurky (Turtle WoW 1.16/1.16.1 Dungeons)
-## Version: 4.2.3
+## Author: Nebulon, Otari, Lexie, Shagu, Gurky, Xerron, Pompa, Daviesh
+## Version: 4.2.5
 ## SavedVariablesPerCharacter: AtlasLootCharDB
 ## OptionalDeps: Alphamap, AtlasLoader, LootLink, ItemSync, HewdropLib, Ace2, EquipCompare, EQCompare
 
@@ -28,6 +27,7 @@ Core\HelperFunctions.lua
 Core\AtlasLoot.lua
 
 Database\TooltipStrings.lua
+Database\Disenchant.lua
 Database\Sets.lua
 Database\Crafting.lua
 Database\PvP.lua
@@ -39,6 +39,7 @@ Database\TableRegister.lua
 Database\Spells.lua
 Database\Menus.lua
 Database\ButtonRegistry.lua
+Database\BoERecipes.lua
 
 Core\Integration.lua
 Core\Options.lua
