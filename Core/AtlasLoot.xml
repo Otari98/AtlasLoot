@@ -805,6 +805,21 @@
                     </OnClick>
                 </Scripts>
             </CheckButton>
+            <CheckButton name="AtlasLootOptionsFrameShowDisenchant" inherits="OptionsCheckButtonTemplate">
+                <Anchors>
+                    <Anchor point="TOPLEFT">
+                        <Offset x="20" y="-220"/>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnLoad>
+                        _G[this:GetName().."Text"]:SetText(AtlasLoot.L["Show Disenchant Results"])
+                    </OnLoad>
+                    <OnClick>
+                        AtlasLoot.Options_ShowDisenchantToggle()
+                    </OnClick>
+                </Scripts>
+            </CheckButton>
             <CheckButton name="AtlasLootOptionsFrameWishlistGroupedByDungeon" inherits="OptionsCheckButtonTemplate">
                 <Anchors>
                     <Anchor point="TOPLEFT">

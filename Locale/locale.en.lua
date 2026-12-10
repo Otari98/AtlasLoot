@@ -1346,6 +1346,8 @@ AL:RegisterTranslations("enUS", function() return {
     ["Show IDs at all times"] = true,
     ["Show Minimap Button"] = true,
     ["Show Source on Tooltips"] = true,
+    ["Show Disenchant Results"] = true,
+    ["Disenchants into"] = true,
     ["Silithus"] = true,
     ["Silvermoon Remnant"] = true,
     ["Silverpine Forest"] = true,
