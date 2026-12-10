@@ -39,6 +39,7 @@ Database\TableRegister.lua
 Database\Spells.lua
 Database\Menus.lua
 Database\ButtonRegistry.lua
+Database\BoERecipes.lua
 
 Core\Integration.lua
 Core\Options.lua

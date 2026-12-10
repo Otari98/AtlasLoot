@@ -973,6 +973,10 @@ function AtlasLoot.ItemButton_OnEnter(self)
                 AtlasLootTooltip:SetHyperlink("item:"..self.itemID..":0:0:0")
             else
                 AtlasLootTooltip:SetText(L["Retrieving item information"], RED_FONT_COLOR.r, RED_FONT_COLOR.g, RED_FONT_COLOR.b)
+                if AtlasLootCharDB.ShowSource and AtlasLoot.BoERecipeItems[self.itemID] then
+                    AtlasLootTooltip.itemID, AtlasLootTooltip.spellID, AtlasLootTooltip.tooltipMoney = self.itemID, nil, 0
+                    AtlasLoot.AddSourceLine(AtlasLootTooltip)
+                end
             end
             if AtlasLootCharDB.ItemIDs then
                 AtlasLootTooltip:AddLine(L["ItemID:"].." "..self.itemID)
