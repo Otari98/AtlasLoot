@@ -35,7 +35,7 @@ function AtlasLoot.Search(text)
 
     local partial = AtlasLootCharDB.PartialMatching
 
-    for dataSource, data in pairs(AtlasLoot_Data) do
+    local function searchTables(dataSource, data)
         for dataID, record in pairs(data) do
             if type(record) == "table" then
                 for _, value in ipairs(record) do
@@ -81,6 +81,13 @@ function AtlasLoot.Search(text)
             end
         end
     end
+
+    -- Prefer the original loot page when it already contains a cataloged recipe.
+    local recipeSource = "AtlasLootBoERecipes"
+    for dataSource, data in pairs(AtlasLoot_Data) do
+        if dataSource ~= recipeSource then searchTables(dataSource, data) end
+    end
+    searchTables(recipeSource, AtlasLoot_Data[recipeSource])
 
     if getn(AtlasLootCharDB["SearchResult"]) == 0 then
         DEFAULT_CHAT_FRAME:AddMessage("["..ORANGE..L["AtlasLoot"].."|r] "..L["No match found for"].." \""..text.."\".")

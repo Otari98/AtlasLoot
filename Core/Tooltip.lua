@@ -109,6 +109,91 @@ local function hideTier3SetSection(tooltip, referenceTitle)
     end
 end
 
+local function addDisenchantLines(tooltip, itemID)
+    if AtlasLootCharDB.ShowDisenchant == false then return end
+    local outcomes = AtlasLoot.DisenchantLootTables[AtlasLoot.DisenchantLootByItem[itemID]]
+    if not outcomes then return end
+    local lineCount = tooltip:NumLines()
+    if lineCount == 0 then return end
+
+    local heading = AtlasLoot.L["Disenchants into"]
+    local tooltipName = tooltip:GetName()
+    if tooltipName then
+        for i = 1, lineCount do
+            local line = _G[tooltipName.."TextLeft"..i]
+            if line and line:IsShown() and line:GetText() == heading then return end
+        end
+    end
+
+    tooltip:AddLine(" ")
+    tooltip:AddLine(heading, 1, 0.82, 0)
+    for _, outcome in ipairs(outcomes) do
+        local materialID, minimum, maximum, chance = unpack(outcome)
+        local material = AtlasLoot.DisenchantMaterials[materialID]
+        local name, _, quality = GetItemInfo(materialID)
+        local _, _, _, color = GetItemQualityColor(quality or material[2])
+        local materialName = color.."["..(name or material[1]).."]|r"
+        local quantity = tostring(minimum)
+        if minimum ~= maximum then
+            quantity = minimum.."-"..maximum
+        end
+        tooltip:AddDoubleLine(quantity.."x "..materialName, string.format("%g%%", chance), 1, 1, 1, 1, 1, 1)
+    end
+end
+
+local function addColoredSource(tooltip, source)
+    local line = string.format(sourceLineFormat, source)
+    tooltip:AddLine(line)
+    tooltip.atlasLootLine = line
+end
+
+-- OctoWoW Phase 2. Lower Karazhan Halls and Karazhan Crypt are already open.
+local deferredRecipeZones = {
+    [AtlasLoot.L["Emerald Sanctum"]] = true,
+    [AtlasLoot.L["Ruins of Ahn'Qiraj"]] = true,
+    [AtlasLoot.L["Temple of Ahn'Qiraj"]] = true,
+    ["Ahn'Qiraj Temple"] = true,
+    [AtlasLoot.L["Timbermaw Hold"]] = true,
+    [AtlasLoot.L["Naxxramas"]] = true,
+    [AtlasLoot.L["Upper Karazhan Halls"]] = true,
+    ["Tower of Karazhan"] = true,
+}
+
+local function getSourceText(itemID, spellID)
+    local source = AtlasLoot.TooltipStringsItem[itemID] or AtlasLoot.TooltipStringsSpell[spellID]
+    if source and source ~= "" then
+        local _, _, zone = string.find(source, "^(.-) %- ")
+        if not (AtlasLoot.BoERecipeItems[itemID] and deferredRecipeZones[zone]) then return source end
+    end
+    local references = AtlasLoot.TooltipReferenceItem[itemID]
+    if references then return references[1] end
+    if AtlasLoot.BoERecipeItems[itemID] then return AtlasLoot.L["No source was found"] end
+end
+
+local function sourceName(source)
+    return (string.gsub(source, " %([%d%.]+%%%)$", ""))
+end
+
+local function addSourceText(tooltip, itemID, spellID)
+    local source = getSourceText(itemID, spellID)
+    if not source then return end
+    addColoredSource(tooltip, source)
+
+    local references = AtlasLoot.TooltipReferenceItem[itemID]
+    if not references then return end
+    local seen = { [sourceName(source)] = true }
+    local count = 1
+    for _, reference in ipairs(references) do
+        local name = sourceName(reference)
+        if not seen[name] then
+            addColoredSource(tooltip, reference)
+            seen[name] = true
+            count = count + 1
+            if count == 3 then break end
+        end
+    end
+end
+
 function AtlasLoot.AddSourceLine(tooltip)
     local itemID = tonumber(tooltip.itemID) or 0
     -- Keep matching client set bonuses and use the labeled reference when they are missing.
@@ -131,14 +216,10 @@ function AtlasLoot.AddSourceLine(tooltip)
     if AtlasLootCharDB.ShowSource then
         local spellID = tonumber(tooltip.spellID) or 0
         if itemID > 0 or spellID > 0 then
-            local source = AtlasLoot.TooltipStringsItem[itemID] or AtlasLoot.TooltipStringsSpell[spellID]
-            if source and source ~= "" then
-                local str = string.format(sourceLineFormat, source)
-                tooltip:AddLine(str)
-                tooltip.atlasLootLine = str
-            end
+            addSourceText(tooltip, itemID, spellID)
         end
     end
+    addDisenchantLines(tooltip, itemID)
     local money = tonumber(tooltip.tooltipMoney) or 0
     if money > 0 then
         original_SetTooltipMoney(tooltip, money)
@@ -412,3 +493,9 @@ for dataID, data in pairs(AtlasLoot_Data["AtlasLootCrafting"]) do
     end
 end
 
+-- Resolve catalog labels after the standard item sources have been indexed.
+for _, page in pairs(AtlasLoot_Data.AtlasLootBoERecipes) do
+    for _, row in ipairs(page) do
+        row[5] = row[5]..getSourceText(row[2])
+    end
+end

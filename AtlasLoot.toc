@@ -27,6 +27,7 @@ Core\HelperFunctions.lua
 Core\AtlasLoot.lua
 
 Database\TooltipStrings.lua
+Database\Disenchant.lua
 Database\Sets.lua
 Database\Crafting.lua
 Database\PvP.lua
@@ -38,6 +39,7 @@ Database\TableRegister.lua
 Database\Spells.lua
 Database\Menus.lua
 Database\ButtonRegistry.lua
+Database\BoERecipes.lua
 
 Core\Integration.lua
 Core\Options.lua
