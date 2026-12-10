@@ -35,6 +35,7 @@ function AtlasLoot.Options_Update()
     AtlasLootOptionsFrameLootlinkTT:SetChecked(AtlasLootCharDB.LootlinkTT)
     AtlasLootOptionsFrameItemSyncTT:SetChecked(AtlasLootCharDB.ItemSyncTT)
     AtlasLootOptionsFrameShowSource:SetChecked(AtlasLootCharDB.ShowSource)
+    AtlasLootOptionsFrameShowDisenchant:SetChecked(AtlasLootCharDB.ShowDisenchant ~= false)
     AtlasLootOptionsFrameWishlistGroupedByDungeon:SetChecked(AtlasLootCharDB.WishlistGroupedByDungeon)
     AtlasLootOptionsFrameEquipCompare:SetChecked(AtlasLootCharDB.EquipCompare)
     AtlasLootOptionsFrameOpaque:SetChecked(AtlasLootCharDB.Opaque)
@@ -55,6 +56,7 @@ function AtlasLoot.ResetCharDB()
     AtlasLootCharDB.LootlinkTT = false
     AtlasLootCharDB.ItemSyncTT = false
     AtlasLootCharDB.ShowSource = true
+    AtlasLootCharDB.ShowDisenchant = true
     AtlasLootCharDB.WishlistGroupedByDungeon = true
     AtlasLootCharDB.EquipCompare = false
     AtlasLootCharDB.Opaque = false
@@ -110,6 +112,10 @@ end
 function AtlasLoot.Options_ShowSourceToggle()
     AtlasLootCharDB.ShowSource = not AtlasLootCharDB.ShowSource
     AtlasLoot.Options_Update()
+end
+
+function AtlasLoot.Options_ShowDisenchantToggle()
+    AtlasLootCharDB.ShowDisenchant = AtlasLootOptionsFrameShowDisenchant:GetChecked() and true or false
 end
 
 function AtlasLoot.Options_WishlistGroupedByDungeonToggle()

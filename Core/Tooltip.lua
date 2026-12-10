@@ -109,6 +109,38 @@ local function hideTier3SetSection(tooltip, referenceTitle)
     end
 end
 
+local function addDisenchantLines(tooltip, itemID)
+    if AtlasLootCharDB.ShowDisenchant == false then return end
+    local outcomes = AtlasLoot.DisenchantLootTables[AtlasLoot.DisenchantLootByItem[itemID]]
+    if not outcomes then return end
+    local lineCount = tooltip:NumLines()
+    if lineCount == 0 then return end
+
+    local heading = AtlasLoot.L["Disenchants into"]
+    local tooltipName = tooltip:GetName()
+    if tooltipName then
+        for i = 1, lineCount do
+            local line = _G[tooltipName.."TextLeft"..i]
+            if line and line:IsShown() and line:GetText() == heading then return end
+        end
+    end
+
+    tooltip:AddLine(" ")
+    tooltip:AddLine(heading, 1, 0.82, 0)
+    for _, outcome in ipairs(outcomes) do
+        local materialID, minimum, maximum, chance = unpack(outcome)
+        local material = AtlasLoot.DisenchantMaterials[materialID]
+        local name, _, quality = GetItemInfo(materialID)
+        local _, _, _, color = GetItemQualityColor(quality or material[2])
+        local materialName = color.."["..(name or material[1]).."]|r"
+        local quantity = tostring(minimum)
+        if minimum ~= maximum then
+            quantity = minimum.."-"..maximum
+        end
+        tooltip:AddDoubleLine(quantity.."x "..materialName, string.format("%g%%", chance), 1, 1, 1, 1, 1, 1)
+    end
+end
+
 function AtlasLoot.AddSourceLine(tooltip)
     local itemID = tonumber(tooltip.itemID) or 0
     -- Keep matching client set bonuses and use the labeled reference when they are missing.
@@ -139,6 +171,7 @@ function AtlasLoot.AddSourceLine(tooltip)
             end
         end
     end
+    addDisenchantLines(tooltip, itemID)
     local money = tonumber(tooltip.tooltipMoney) or 0
     if money > 0 then
         original_SetTooltipMoney(tooltip, money)
