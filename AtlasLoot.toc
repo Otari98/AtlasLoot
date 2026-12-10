@@ -2,7 +2,7 @@
 ## Title: AtlasLoot |cff7fff7f TurtleWOW|r
 ## Notes: Shows possible loot from dungeon bosses and other sources.
 ## Author: Nebulon, Otari, Lexie, Shagu, Gurky, Xerron, Pompa, Daviesh
-## Version: 4.2.4
+## Version: 4.2.5
 ## SavedVariablesPerCharacter: AtlasLootCharDB
 ## OptionalDeps: Alphamap, AtlasLoader, LootLink, ItemSync, HewdropLib, Ace2, EquipCompare, EQCompare
 

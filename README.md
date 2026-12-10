@@ -7,7 +7,7 @@ AtlasLoot Turtle WoW Edition allows you to view loot from bosses/ enchants/ craf
  - Reworked menus for crafting/reputations/collections/pvp.
  - Reworked dropdown menus.
  - Keybinds, and many bugfixes.
- - Slowly adding all items available.
+ - Added loot tables for all mounts and obtainable BoE profession items.
 
 ## Recommended addons to use with AtlasLoot
   - [Atlas](https://github.com/Otari98/Atlas)
@@ -33,4 +33,4 @@ AtlasLoot Turtle WoW Edition allows you to view loot from bosses/ enchants/ craf
  - Shagu (pfUI update code)
  - Lexie (Turtle WoW fixes/updates)
  - Otari (overhaul/revamp, menu changes, bugfixes/updates)
- - Nebulon (Adding all db items while keeping addon lightweight)
+ - Nebulon (OctoWoW updates and additions)
