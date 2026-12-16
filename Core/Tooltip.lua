@@ -105,6 +105,7 @@ function AtlasLoot.HookTooltip(tooltip)
 
     for method, hook in pairs(TooltipMethods) do
         local original = tooltip[method]
+        local method, hook = method, hook
         tooltip[method] = function(self, a1, a2, a3)
             insideHook[self] = true
             local r1, r2, r3 = original(self, a1, a2, a3)
