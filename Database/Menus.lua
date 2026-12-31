@@ -548,7 +548,7 @@ AtlasLoot_Data.MENUS = {
         { 8, "WHCPathun", "Spell_Arcane_PortalIronForge", WHITE.."[25-33]|r "..L["Windhorn Canyon"], ORANGE..L["Thousand Needles"] },
         { 9, "DMRGowlfang", "Spell_Arcane_PortalIronForge", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"], ORANGE..L["Wetlands"] },
         { 10, "GnGrubbis", "Spell_Arcane_PortalIronForge", WHITE.."[29-38]|r "..L["Gnomeregan"], ORANGE..L["Dun Morogh"] },
-        { 11, "RFKAggem", "Spell_Arcane_PortalIronForge", WHITE.."[29-38]|r "..L["Razorfen Kraul"], ORANGE..L["Barrens"] },
+        { 11, "RFKRoogug", "Spell_Arcane_PortalIronForge", WHITE.."[29-38]|r "..L["Razorfen Kraul"], ORANGE..L["Barrens"] },
         { 12, "TCGGrovetenderEngryss", "Spell_Arcane_PortalIronForge", WHITE.."[32-38]|r "..L["The Crescent Grove"], ORANGE..L["Ashenvale"] },
         { 13, "SMVishas", "Spell_Arcane_PortalIronForge", WHITE.."[27-36]|r "..L["Scarlet Monastery (Graveyard)"], ORANGE..L["Tirisfal Glades"] },
         { 14, "SMHoundmasterLoksey", "Spell_Arcane_PortalIronForge", WHITE.."[28-39]|r "..L["Scarlet Monastery (Library)"], ORANGE..L["Tirisfal Glades"] },
@@ -605,7 +605,7 @@ AtlasLoot_HewdropDown = {
             { { WHITE.."[22-30]|r "..L["The Stockade"], "SWStTargorr" }, },
             { { WHITE.."[26-35]|r "..L["Dragonmaw Retreat"], "DMRGowlfang" }, },
             { { WHITE.."[29-38]|r "..L["Gnomeregan"], "GnGrubbis" }, },
-            { { WHITE.."[29-38]|r "..L["Razorfen Kraul"], "RFKAggem" }, },
+            { { WHITE.."[29-38]|r "..L["Razorfen Kraul"], "RFKRoogug" }, },
             { { WHITE.."[32-38]|r "..L["The Crescent Grove"], "TCGGrovetenderEngryss" }, },
             {
                 [WHITE.."[27-45]|r "..L["Scarlet Monastery"]] = {
@@ -970,6 +970,7 @@ AtlasLoot_HewdropDown_SubTables = {
     ["TheCrescentGrove"] = {
         { L["Grovetender Engryss"], "TCGGrovetenderEngryss" },
         { L["Keeper Ranathos"], "TCGKeeperRanathos" },
+        { L["Liferoot and Treeshade"], "TCGWardens" },
         { L["High Priestess A'lathea"], "TCGHighPriestessAlathea" },
         { L["Fenektis the Deceiver"], "TCGFenektistheDeceiver" },
         { L["Master Raxxieth"], "TCGMasterRaxxieth" },
@@ -1197,7 +1198,7 @@ AtlasLoot_HewdropDown_SubTables = {
     },
     ["DireMaulWest"] = {
         { L["Tendris Warpwood"], "DMWTendrisWarpwood" },
-        { L["Illyanna Ravenoak"], "DMWIllyannaRavenoak" },
+        { L["Illyanna Ravenoak"] .. " and " .. L["Ferra"], "DMWIllyannaRavenoak" },
         { L["Magister Kalendris"], "DMWMagisterKalendris" },
         { L["Tsu'zee"].." ("..L["Rare"]..")", "DMWTsuzee" },
         { L["Revanchion"].." ("..L["Scourge Invasion"]..")", "DMWRevanchion" },
@@ -1254,15 +1255,16 @@ AtlasLoot_HewdropDown_SubTables = {
         { L["Trash Mobs"], "RFDTrash" },
     },
     ["RazorfenKraul"] = {
-        { L["Aggem Thorncurse"], "RFKAggem" },
+        { L["Roogug"], "RFKRoogug" },
         { L["Death Speaker Jargba"], "RFKDeathSpeakerJargba" },
+        { L["Aggem Thorncurse"], "RFKAggem" },
         { L["Overlord Ramtusk"], "RFKOverlordRamtusk" },
         { L["Razorfen Spearhide"].." ("..L["Rare"]..")", "RFKRazorfenSpearhide" },
+        { L["Earthcaller Halmgar"].." ("..L["Rare"]..")", "RFKEarthcallerHalmgar" },
+        { L["Rotthorn"], "RFKRotthorn" },
         { L["Agathelos the Raging"], "RFKAgathelos" },
         { L["Blind Hunter"].." ("..L["Rare"]..")", "RFKBlindHunter" },
         { L["Charlga Razorflank"], "RFKCharlgaRazorflank" },
-        { L["Earthcaller Halmgar"].." ("..L["Rare"]..")", "RFKEarthcallerHalmgar" },
-        { L["Rotthorn"], "RFKRotthorn" },
         { L["Trash Mobs"], "RFKTrash" },
     },
     ["RuinsofAQ"] = {

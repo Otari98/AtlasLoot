@@ -173,7 +173,7 @@ AtlasLoot_TableNames = {
     ["DMNBooks"] = { L["Dire Maul Books"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
     -- Dire Maul West
     ["DMWTendrisWarpwood"] = { L["Tendris Warpwood"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
-    ["DMWIllyannaRavenoak"] = { L["Illyanna Ravenoak"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWIllyannaRavenoak"] = { L["Illyanna Ravenoak"] .. " and " .. L["Ferra"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
     ["DMWMagisterKalendris"] = { L["Magister Kalendris"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
     ["DMWTsuzee"] = { L["Tsu'zee"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
     ["DMWRevanchion"] = { L["Revanchion"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
@@ -277,6 +277,7 @@ AtlasLoot_TableNames = {
     ["RFKCharlgaRazorflank"] = { L["Charlga Razorflank"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
     ["RFKEarthcallerHalmgar"] = { L["Earthcaller Halmgar"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
     ["RFKRotthorn"] = { L["Rotthorn"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    ["RFKRoogug"] = { L["Roogug"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
     ["RFKTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
     -- The Ruins of Ahn'Qiraj
     ["AQ20Kurinnaxx"] = { L["Kurinnaxx"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
@@ -412,6 +413,7 @@ AtlasLoot_TableNames = {
     ["TCGHighPriestessAlathea"] = { L["High Priestess A'lathea"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
     ["TCGFenektistheDeceiver"] = { L["Fenektis the Deceiver"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
     ["TCGMasterRaxxieth"] = { L["Master Raxxieth"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
+    ["TCGWardens"] = { L["Liferoot and Treeshade"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
     ["TCGTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
     -- Karazhan Crypt
     ["KCMarrowspike"] = { L["Marrowspike"], "AtlasLootItems", WHITE.."[60]|r "..L["Karazhan Crypt"] },
@@ -1291,6 +1293,7 @@ AtlasLoot_TableNamesBoss = {
         ["TCGHighPriestessAlathea"] = true,
         ["TCGFenektistheDeceiver"] = true,
         ["TCGMasterRaxxieth"] = true,
+        ["TCGWardens"] = true,
         ["TCGTrash"] = true,
     },
     [L["Karazhan Crypt"]] = {
@@ -1483,6 +1486,7 @@ AtlasLoot_TableNamesBoss = {
         ["RFKCharlgaRazorflank"] = true,
         ["RFKEarthcallerHalmgar"] = true,
         ["RFKRotthorn"] = true,
+        ["RFKRoogug"] = true,
         ["RFKTrash"] = true,
     },
     [L["Ruins of Ahn'Qiraj"]] = {

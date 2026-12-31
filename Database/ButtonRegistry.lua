@@ -495,13 +495,18 @@
         Back_Page = "DUNGEONSMENU1",
     },
     ["TCGKeeperRanathos"] = {
-        Next_Page = "TCGHighPriestessAlathea",
+        Next_Page = "TCGWardens",
         Prev_Page = "TCGGrovetenderEngryss",
+        Back_Page = "DUNGEONSMENU1",
+    },
+    ["TCGWardens"] = {
+        Next_Page = "TCGHighPriestessAlathea",
+        Prev_Page = "TCGKeeperRanathos",
         Back_Page = "DUNGEONSMENU1",
     },
     ["TCGHighPriestessAlathea"] = {
         Next_Page = "TCGFenektistheDeceiver",
-        Prev_Page = "TCGKeeperRanathos",
+        Prev_Page = "TCGWardens",
         Back_Page = "DUNGEONSMENU1",
     },
     ["TCGFenektistheDeceiver"] = {
@@ -2111,28 +2116,43 @@
     },
 
     -- Razorfen Kraul
-    ["RFKAggem"] = {
+    ["RFKRoogug"] = {
         Next_Page = "RFKDeathSpeakerJargba",
         Back_Page = "DUNGEONSMENU1",
     },
     ["RFKDeathSpeakerJargba"] = {
+        Next_Page = "RFKAggem",
+        Prev_Page = "RFKRoogug",
+        Back_Page = "DUNGEONSMENU1",
+    },
+    ["RFKAggem"] = {
         Next_Page = "RFKOverlordRamtusk",
-        Prev_Page = "RFKAggem",
+        Prev_Page = "RFKDeathSpeakerJargba",
         Back_Page = "DUNGEONSMENU1",
     },
     ["RFKOverlordRamtusk"] = {
         Next_Page = "RFKRazorfenSpearhide",
-        Prev_Page = "RFKDeathSpeakerJargba",
+        Prev_Page = "RFKAggem",
         Back_Page = "DUNGEONSMENU1",
     },
     ["RFKRazorfenSpearhide"] = {
-        Next_Page = "RFKAgathelos",
+        Next_Page = "RFKEarthcallerHalmgar",
         Prev_Page = "RFKOverlordRamtusk",
+        Back_Page = "DUNGEONSMENU1",
+    },
+    ["RFKEarthcallerHalmgar"] = {
+        Next_Page = "RFKRotthorn",
+        Prev_Page = "RFKRazorfenSpearhide",
+        Back_Page = "DUNGEONSMENU1",
+    },
+    ["RFKRotthorn"] = {
+        Next_Page = "RFKAgathelos",
+        Prev_Page = "RFKEarthcallerHalmgar",
         Back_Page = "DUNGEONSMENU1",
     },
     ["RFKAgathelos"] = {
         Next_Page = "RFKBlindHunter",
-        Prev_Page = "RFKRazorfenSpearhide",
+        Prev_Page = "RFKRotthorn",
         Back_Page = "DUNGEONSMENU1",
     },
     ["RFKBlindHunter"] = {
@@ -2141,22 +2161,12 @@
         Back_Page = "DUNGEONSMENU1",
     },
     ["RFKCharlgaRazorflank"] = {
-        Next_Page = "RFKEarthcallerHalmgar",
+        Next_Page = "RFKTrash",
         Prev_Page = "RFKBlindHunter",
         Back_Page = "DUNGEONSMENU1",
     },
-    ["RFKEarthcallerHalmgar"] = {
-        Next_Page = "RFKRotthorn",
-        Prev_Page = "RFKCharlgaRazorflank",
-        Back_Page = "DUNGEONSMENU1",
-    },
-    ["RFKRotthorn"] = {
-        Next_Page = "RFKTrash",
-        Prev_Page = "RFKEarthcallerHalmgar",
-        Back_Page = "DUNGEONSMENU1",
-    },
     ["RFKTrash"] = {
-        Prev_Page = "RFKRotthorn",
+        Prev_Page = "RFKCharlgaRazorflank",
         Back_Page = "DUNGEONSMENU1",
     },
 
