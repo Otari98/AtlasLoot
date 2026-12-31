@@ -233,7 +233,7 @@ AtlasLoot_Data["AtlasLootWBItems"] = {
         { 5, 20636, "INV_Misc_Gem_Stone_01", "=q4=Hibernation Crystal", "=ds=#s14#", "13%" },
         { 6, 20578, "INV_Weapon_ShortBlade_22", "=q4=Emerald Dragonfang", "=ds=#h1#, #w4#", "13%" },
         { 7, 65103, "inv_shield_21", "=q4=Shell of the Great Sleeper", "=ds=#h4#, #w8#", "13%" },
-		{ 8, 65104, "INV_Chest_Plate07", "=q4=Ancient Corroded Chainmail", "=ds=#s5#, #a3#", "13%" },	
+        { 8, 65104, "INV_Chest_Plate07", "=q4=Ancient Corroded Chainmail", "=ds=#s5#, #a3#", "13%" },
         { 10, 20579, "INV_Misc_Cape_17", "=q4=Green Dragonskin Cloak", "=ds=#s4# =q2=#m5#", "11%" },
         { 11, 20615, "INV_Bracer_15", "=q4=Dragonspur Wraps", "=ds=#s8#, #a2# =q2=#m5#", "11%" },
         { 12, 20616, "INV_Bracer_14", "=q4=Dragonbone Wristguards", "=ds=#s8#, #a4# =q2=#m5#", "11%" },

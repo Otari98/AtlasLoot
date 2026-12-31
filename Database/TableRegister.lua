@@ -173,7 +173,7 @@ AtlasLoot_TableNames = {
     ["DMNBooks"] = { L["Dire Maul Books"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
     -- Dire Maul West
     ["DMWTendrisWarpwood"] = { L["Tendris Warpwood"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
-    ["DMWIllyannaRavenoak"] = { L["Illyanna Ravenoak"] .. " and " .. L["Ferra"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWIllyannaRavenoak"] = { L["Illyanna Ravenoak"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
     ["DMWMagisterKalendris"] = { L["Magister Kalendris"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
     ["DMWTsuzee"] = { L["Tsu'zee"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
     ["DMWRevanchion"] = { L["Revanchion"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
@@ -1108,9 +1108,9 @@ AtlasLoot_TableNames = {
     -------------
     --- Menus ---
     -------------
-    ["MAINMENU"] = { L["Main Menu"], "MENUS"},
-    ["RARESPAWNSMENU1"] = { L["Rare Spawns"], "MENUS"},
-    ["RARESPAWNSMENU2"] = { L["Rare Spawns"], "MENUS"},
+    ["MAINMENU"] = { L["Main Menu"], "MENUS" },
+    ["RARESPAWNSMENU1"] = { L["Rare Spawns"], "MENUS" },
+    ["RARESPAWNSMENU2"] = { L["Rare Spawns"], "MENUS" },
     ["DUNGEONSMENU1"] = { L["Dungeons & Raids"], "MENUS" },
     ["DUNGEONSMENU2"] = { L["Dungeons & Raids"], "MENUS" },
     ["PVPMENU"] = { L["PvP Rewards"], "MENUS" },

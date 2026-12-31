@@ -1,6 +1,7 @@
 local L = AtlasLoot.L
 
 AtlasLoot.TooltipStringsItem = {
+    [18355] = L["Dire Maul (West)"].." - "..L["Ferra"].." (14%)",
     [51217] = "",
     [118] = L["Alchemy"].." (1)",
     [724] = L["Cooking"].." (50)",

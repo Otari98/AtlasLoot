@@ -1198,7 +1198,7 @@ AtlasLoot_HewdropDown_SubTables = {
     },
     ["DireMaulWest"] = {
         { L["Tendris Warpwood"], "DMWTendrisWarpwood" },
-        { L["Illyanna Ravenoak"] .. " and " .. L["Ferra"], "DMWIllyannaRavenoak" },
+        { L["Illyanna Ravenoak"], "DMWIllyannaRavenoak" },
         { L["Magister Kalendris"], "DMWMagisterKalendris" },
         { L["Tsu'zee"].." ("..L["Rare"]..")", "DMWTsuzee" },
         { L["Revanchion"].." ("..L["Scourge Invasion"]..")", "DMWRevanchion" },
